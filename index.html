@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Сайт про манулов</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font: 24px/1.45 Arial, sans-serif;
+    background: #fff8ea;
+    color: #352a22;
+}
+
+/* Шапка и подвал */
+header, footer {
+    background: #d6e6c6;
+}
+footer {
+    padding: 32px 0;
+    text-align: center;
+}
+.menu, .slide {
+    width: 90%;
+    max-width: 1320px;
+    margin: auto;
+}
+.menu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 96px;
+    color: #254921;
+}
+h1 {
+    font-size: 26px;
+}
+nav {
+    display: flex;
+    gap: 5vw;
+    font-size: 21px;
+}
+a {
+    color: #254921;
+    text-decoration: none;
+}
+a:hover {
+    color: brown;
+}
+header details {
+    display: none;
+}
+summary {
+    cursor: pointer;
+}
+
+/* Слайды */
+section {
+    min-height: 100vh;
+    padding: 48px 0;
+    display: flex;
+}
+#timofey {
+    min-height: 89vh;
+}
+#polly, #jochi {
+    background: #f5e7cf;
+}
+.slide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 26px 5%;
+}
+h2 {
+    text-align: center;
+    font-size: 5vw;
+    line-height: 1.1;
+    margin: 0;
+}
+h2 span {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.5em;
+    color: #426638;
+}
+img {
+    width: 100%;
+    max-width: 60vh;
+    margin: auto;
+    border-radius: 24px;
+}
+
+/* На первых двух слайдах фото занимает два ряда */
+@media (min-width: 901px) {
+    #timofey .slide, #polly .slide { grid-template-rows: auto 1fr; }
+    #timofey h2 { padding-top: 5vh; }
+    #polly h2 { padding-top: 6vh; }
+    #timofey .fact, #polly .fact { align-self: start; }
+}
+#timofey img {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    max-width: 100%;
+    height: 56vh;
+    max-height: 520px;
+    object-fit: cover;
+}
+#polly img {
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+#polly .slide {
+    grid-template-columns: 9fr 11fr;
+}
+#manuel .slide {
+    grid-template-columns: 1fr;
+    text-align: center;
+    max-width: 1080px;
+}
+#manuel img {
+    max-width: 45vh;
+}
+#jochi h2 {
+    grid-column: 1 / 3;
+}
+#nozomi .fact {
+    grid-column: 2;
+    grid-row: 1 / 3;
+}
+#nozomi img {
+    grid-row: 1;
+}
+
+/* Зелёная плашка закрывает текст до нажатия */
+.fact {
+    position: relative;
+}
+.fact p {
+    margin: 0;
+    visibility: hidden;
+}
+.fact summary {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #bad5a3;
+    color: #254921;
+    font-size: 1.25em;
+    font-weight: bold;
+    border-radius: 24px;
+}
+.fact summary:hover {
+    background: #acce93;
+}
+.fact details[open] summary {
+    animation: hide 0.45s forwards;
+}
+details[open] + p {
+    visibility: visible;
+}
+@keyframes hide {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Небольшие экраны */
+@media (max-width: 1150px) {
+    body { font-size: 20px; }
+    nav { font-size: 19px; gap: 3.5vw; }
+}
+@media (max-width: 900px) {
+    body { font-size: 18px; }
+    .menu { height: 72px; }
+    #timofey { min-height: 91vh; }
+    h1 { font-size: 21px; }
+    .menu > nav { display: none; }
+    header details {
+        display: block;
+        position: relative;
+    }
+    details nav {
+        position: absolute;
+        right: 0;
+        z-index: 1;
+        flex-direction: column;
+        gap: 26px;
+        padding: 20px;
+        background: #d6e6c6;
+    }
+    section { padding: 35px 0; }
+    h2 { font-size: 44px; }
+    .slide, #manuel .slide {
+        display: flex;
+        flex-direction: column;
+        max-width: 580px;
+        gap: 20px;
+    }
+    img, #manuel img {
+        width: 78vw;
+        max-width: 340px;
+    }
+    #timofey img {
+        width: 100%;
+        height: 64vw;
+        max-height: 340px;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fact details[open] summary { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="menu">
+        <h1>Сайт про манулов</h1>
+        <nav>
+            <a href="#timofey">Тимофей</a>
+            <a href="#polly">Полли</a>
+            <a href="#manuel">Мануэль</a>
+            <a href="#jochi">Джучи</a>
+            <a href="#nozomi">Нозоми</a>
+        </nav>
+        <details>
+            <summary>Меню</summary>
+            <nav>
+                <a href="#timofey">Тимофей</a>
+                <a href="#polly">Полли</a>
+                <a href="#manuel">Мануэль</a>
+                <a href="#jochi">Джучи</a>
+                <a href="#nozomi">Нозоми</a>
+            </nav>
+        </details>
+    </div>
+</header>
+<main>
+    <section id="timofey">
+        <div class="slide">
+            <h2>Тимофей <span>(Россия)</span></h2>
+            <div class="fact">
+                <details>
+                    <summary>Факт про манула</summary>
+                </details>
+                <p><b>Факт:</b> Родился в Новосибирском зоопарке в семье легендарного долгожителя Зеленогорска. В Москве он прославился феноменальной сезонной «зажировкой»: к зиме кот отъедается почти вдвое (до 7 кг), из-за чего временно теряет способность забираться на деревья, а к лету снова стройнеет.</p>
+            </div>
+            <img src="images/timofey.jpg" alt="Тимофей в Московском зоопарке">
+        </div>
+    </section>
+    <section id="polly">
+        <div class="slide">
+            <h2>Полли <span>(Япония)</span></h2>
+            <img src="images/polly.webp" alt="Полли прижала лапы к стеклу">
+            <div class="fact">
+                <details>
+                    <summary>Факт про манула</summary>
+                </details>
+                <p><b>Факт:</b> Будущая звезда соцсетей приехала в Японию из шведского парка «Норденс Арк», где её звали сложным именем Полифем — на новом месте его сократили до более милого и «кавайного» Полли. Вместе с супругом Болом она прожила в Царстве животных Насу до 10 лет, что в два раза дольше, чем манулы обычно живут в дикой природе.</p>
+            </div>
+        </div>
+    </section>
+    <section id="manuel">
+        <div class="slide">
+            <h2>Мануэль <span>(Польша)</span></h2>
+            <img src="images/manuel.webp" alt="Мануэль сидит на пне в Гданьском зоопарке">
+            <div class="fact">
+                <details>
+                    <summary>Факт про манула</summary>
+                </details>
+                <p><b>Факт:</b> Появился на свет в Будапеште под именем Айташ, но после переезда в Гданьск получил новое имя по итогам голосования подписчиков зоопарка. В отличие от многих сородичей-интровертов, он отличается кипучей энергией и обожает позировать, карабкаясь по деревьям в своём вольере.</p>
+            </div>
+        </div>
+    </section>
+    <section id="jochi">
+        <div class="slide">
+            <h2>Джучи <span>(Великобритания)</span></h2>
+            <div class="fact">
+                <details>
+                    <summary>Факт про манула</summary>
+                </details>
+                <p><b>Факт:</b> Своё имя получил в честь старшего сына Чингисхана, так как в британском парке Хоулеттс всех котят его отца Темучина называли по-монгольски. Он славился невероятным аппетитом и бесцеремонным характером: завидев киперов с любимыми крысами на ужин, Джучи громко ворчал и мог буквально залезть на человека, чтобы ускорить раздачу еды.</p>
+            </div>
+            <img src="images/jochi.webp" alt="Джучи стоит на бревне">
+        </div>
+    </section>
+    <section id="nozomi">
+        <div class="slide">
+            <h2>Нозоми <span>(США)</span></h2>
+            <img src="images/nozomi.webp" alt="Нозоми смотрит в камеру, наклонив голову">
+            <div class="fact">
+                <details>
+                    <summary>Факт про манула</summary>
+                </details>
+                <p><b>Факт:</b> Её имя переводится с японского как «надежда» — она являлась потомком знаменитой японской манулицы Табби и считалась важной частью программы сохранения вида в США. Посетители зоопарка Миллер-Парк обожали её не только за выразительную внешность, но и за необычные смешные звуки, похожие на гусиное гоготание.</p>
+            </div>
+        </div>
+    </section>
+</main>
+<footer>Большаков 2П1 Итоговая КТ</footer>
+<!-- Источники снимков
+Тимофей — Агентство «Москва», РБК Life
+https://www.rbc.ru/life/news/69c392e69a794780bc7aead3
+Полли — Komaneko Photographs
+https://manulization.com/manuls/polly/photos-and-videos/l3wFY7itVCwtpRoP
+Мануэль — Roman Paulov
+https://manulization.com/manuls/aytas/photos-and-videos/agev8JIiMZWwT0Dj
+Джучи — Photography by dmc
+https://manulization.com/manuls/jochi/photos-and-videos/3JKyCN3ItIVyrVvK
+Нозоми — Miller Park Zoo
+https://manulization.com/manuls/nozomi/photos-and-videos/XI7gsjqt5uVL6upH
+-->
+</body>
+</html>
